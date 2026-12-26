@@ -5,7 +5,7 @@ import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 
 export const LOOP = 6;
 const TAU = Math.PI * 2;
-const COLORS = { ivory: 0xf6ead0, amber: 0xf09c00, cobalt: 0x0a3fc0, teal: 0x069a92 };
+const COLORS = { ivory: 0xf7f3e8, clay: 0xc96846, kraft: 0xd3a27c, slate: 0x2b2a27 };
 const INNER = 0.5 * Math.cos(Math.PI / 4) / Math.cos(Math.PI / 8);
 
 const rand = (a, b) => {
@@ -65,7 +65,7 @@ export function createWall(canvas, { preserveDrawingBuffer = false } = {}) {
   renderer.toneMapping = THREE.NoToneMapping;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0c2468);
+  scene.background = new THREE.Color(0xf0eee6);
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   light(scene, renderer);
 
@@ -73,7 +73,7 @@ export function createWall(canvas, { preserveDrawingBuffer = false } = {}) {
   const tiles = { star: [], cross: [] }, lines = [];
   const outline = starPoints();
   for (let i = -COLS; i <= COLS; i++) for (let j = -ROWS; j <= ROWS; j++) {
-    const color = i % 4 === 0 && j % 4 === 0 ? 'teal' : (i + j) % 2 ? 'cobalt' : 'amber';
+    const color = i % 4 === 0 && j % 4 === 0 ? 'slate' : (i + j) % 2 ? 'kraft' : 'clay';
     tiles.star.push({ x: i, y: j, color, r: rand(i, j), q: rand(j + 50, i) , hover: 0 });
     tiles.cross.push({ x: i + 0.5, y: j + 0.5, color: 'ivory', r: rand(i + 90, j), q: rand(j, i + 70), hover: 0 });
     outline.forEach((p, k) => {
@@ -82,12 +82,12 @@ export function createWall(canvas, { preserveDrawingBuffer = false } = {}) {
     });
   }
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0x123a9e, roughness: 1, envMapIntensity: 0.3 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0xfafbff, roughness: 1, envMapIntensity: 0.3 }));
   ground.position.z = -0.09;
   ground.receiveShadow = true;
   const drawing = new THREE.LineSegments(
     new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(lines, 3)),
-    new THREE.LineBasicMaterial({ color: 0x7fa2ff, transparent: true, opacity: 0.38 }));
+    new THREE.LineBasicMaterial({ color: 0xb08a72, transparent: true, opacity: 0.5 }));
   drawing.position.z = -0.08;
   scene.add(ground, drawing);
 

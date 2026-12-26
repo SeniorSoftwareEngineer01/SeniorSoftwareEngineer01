@@ -2,10 +2,10 @@
 <meta charset="UTF-8">
 <title>Skills panel</title>
 <style>
-@font-face{font-family:"Reem Kufi";src:url(../assets/vendor/reem-kufi-latin.woff2);font-weight:400 700}
-body{margin:0;width:1600px;height:900px;position:relative;overflow:hidden;font:600 54px/1 "Reem Kufi"}
+@font-face{font-family:"Source Serif";src:url(../assets/vendor/source-serif-latin.woff2);font-weight:400 700}
+body{margin:0;width:1600px;height:900px;position:relative;overflow:hidden;font:600 54px/1 "Source Serif"}
 canvas{width:1600px;height:900px;display:block}
-b{position:absolute;width:400px;text-align:center;color:#fff6e0;font-weight:600}
+b{position:absolute;width:400px;text-align:center;color:#1f1e1c;font-weight:600}
 </style>
 <script type="importmap">{"imports":{"three":"../assets/vendor/three.module.min.js"}}</script>
 <canvas></canvas>
@@ -15,7 +15,7 @@ import { SVGLoader } from './svg-loader.js';
 import { starPoints, tileGeometry, glaze, light } from '../assets/zellige.js';
 
 const skills = await (await fetch('skills.json')).json();
-const COLORS = { amber: 0xf09c00, cobalt: 0x0a4be0, teal: 0x069a92 };
+const COLORS = { clay: 0xc96846, kraft: 0xc98d62, slate: 0x2b2a27 };
 const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(1600, 900, false);
 renderer.shadowMap.enabled = true;
@@ -25,7 +25,7 @@ light(scene, renderer);
 const camera = new THREE.OrthographicCamera(-8, 8, 4.5, -4.5, 0.1, 60);
 camera.position.set(0, 0, 20);
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x123a9e, roughness: 1, envMapIntensity: 0.3 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0xfafbff, roughness: 1, envMapIntensity: 0.3 }));
 ground.position.z = -0.25;
 ground.receiveShadow = true;
 scene.add(ground);
