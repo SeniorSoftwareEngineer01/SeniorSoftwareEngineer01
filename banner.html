@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Source of the README banner: tools/render.cjs opens banner.html#banner. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banner · Marwan Mezouar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23d97757' d='M5 5h22v22H5z'/><path fill='%23d97757' transform='rotate(45 16 16)' d='M5 5h22v22H5z'/></svg>">
+<style>
+@font-face{font-family:"Source Serif";src:url(assets/vendor/source-serif-latin.woff2) format("woff2");font-weight:200 900}
+@font-face{font-family:"Markazi";src:url(assets/vendor/markazi-arabic.woff2) format("woff2");font-weight:400 700}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#f0eee6;color:#1f1e1c;font-family:"Source Serif",Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+main{position:fixed;inset:0;padding:clamp(20px,5vw,80px);display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+h1{margin:0;font-weight:500;font-size:clamp(42px,7.4vw,136px);line-height:1;letter-spacing:-.025em}
+h1 span{display:block}
+p{margin:0;font-size:clamp(17px,2.1vw,34px);line-height:1.4}
+.role{margin-top:1.1em}
+.name{color:#c96442;margin-bottom:.5em}
+[lang=ar]{font-family:"Markazi",serif;font-size:clamp(22px,2.7vw,44px);line-height:1.2;direction:rtl;width:fit-content}
+a{pointer-events:auto;margin-top:28px;width:fit-content;min-height:44px;display:flex;align-items:center;color:inherit;font-size:18px;text-underline-offset:6px;text-decoration-color:#d97757;text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #d97757;outline-offset:6px}
+@media(max-aspect-ratio:1/1){main{justify-content:flex-start}}
+.flat canvas{display:none}
+.flat{background:#f0eee6 url(assets/hero-ground.webp) right center/cover}
+.banner a{display:none}
+.banner .role{font-size:50px}.banner [lang=ar]{font-size:62px}
+.plain main{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<main>
+  <p class="name">Marwan Mezouar</p>
+  <h1><span>Software &amp; AI</span><span>Engineer</span></h1>
+  <p class="role">Local LLMs · Fine-tuning · RAG · GIS</p>
+  <p lang="ar">مهندس برمجيات وذكاء اصطناعي</p>
+  <a href="./">Portfolio</a>
+</main>
+<script type="module">
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const banner = location.hash === '#banner';
+try {
+  const { createWall } = await import('./assets/zellige.js');
+  const canvas = document.querySelector('canvas');
+  const wall = createWall(canvas, { preserveDrawingBuffer: banner });
+  const fit = () => wall.resize(innerWidth, innerHeight, banner ? 1 : Math.min(devicePixelRatio, 2));
+  fit();
+  if (banner) { // used by tools/render.mjs
+    document.body.classList.add('banner');
+    window.frame = (t) => wall.render(t);
+  } else {
+    const now = () => performance.now() / 1000;
+    const at = (e) => [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2];
+    addEventListener('resize', () => { fit(); if (still.matches) wall.render(0, true); });
+    addEventListener('pointermove', (e) => wall.point(...at(e)));
+    document.addEventListener('pointerleave', () => wall.leave());
+    addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') wall.leave(); });
+    addEventListener('pointerdown', (e) => { if (!still.matches) wall.ripple(...at(e), now()); });
+    const loop = () => { if (!still.matches) { wall.render(now()); requestAnimationFrame(loop); } else wall.render(0, true); };
+    still.addEventListener('change', loop);
+    loop();
+  }
+} catch (error) {
+  console.error(error);
+  document.body.classList.add('flat');
+}
+</script>
+</body>
+</html>

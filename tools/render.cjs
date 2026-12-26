@@ -1,5 +1,6 @@
-// Re-renders the README images from the live scene. Needs Playwright, and Python 3 with Pillow.
+// Re-renders the README banner from the live scene (banner.html). Needs Playwright, and Python 3 with Pillow.
 //   node tools/render.cjs <frames-dir>  &&  python3 tools/encode.py <frames-dir>
+// The skills panel is drawn separately: python3 tools/skills.py assets/skills.webp
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = path.resolve(process.argv[2] || 'frames');
@@ -28,7 +29,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
   };
 
   // Frames are independent, so a few pages share them.
-  const pages = await Promise.all(Array.from({ length: WORKERS }, () => open('/index.html#banner', 'window.frame', 800)));
+  const pages = await Promise.all(Array.from({ length: WORKERS }, () => open('/banner.html#banner', 'window.frame', 800)));
   await Promise.all(pages.map(async (page, w) => {
     for (let i = w; i < FPS * LOOP; i += WORKERS) {
       await page.evaluate((t) => window.frame(t), i / FPS);
@@ -39,8 +40,6 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
   await page.evaluate(() => { document.body.classList.add('plain'); window.frame(0); });
   await page.screenshot({ path: path.join(out, 'ground.png') });
 
-  const skills = await open('/tools/skills.html', 'window.ready', 900);
-  await skills.screenshot({ path: path.join(out, 'skills.png') });
   await browser.close();
   server.close();
 })();

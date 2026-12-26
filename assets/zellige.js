@@ -82,12 +82,14 @@ export function createWall(canvas, { preserveDrawingBuffer = false } = {}) {
     });
   }
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0xfafbff, roughness: 1, envMapIntensity: 0.3 }));
+  const groundMaterial = new THREE.MeshStandardMaterial({ color: 0xfafbff, roughness: 1, envMapIntensity: 0.3 });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), groundMaterial);
   ground.position.z = -0.09;
   ground.receiveShadow = true;
   const drawing = new THREE.LineSegments(
     new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(lines, 3)),
     new THREE.LineBasicMaterial({ color: 0xb08a72, transparent: true, opacity: 0.5 }));
+  const drawingMaterial = drawing.material;
   drawing.position.z = -0.08;
   scene.add(ground, drawing);
 
@@ -114,6 +116,12 @@ export function createWall(canvas, { preserveDrawingBuffer = false } = {}) {
   };
 
   return {
+    // Night version of the same wall: dark plaster under the same glazed tiles.
+    theme(dark) {
+      scene.background.set(dark ? 0x262624 : 0xf0eee6);
+      groundMaterial.color.set(dark ? 0x3a3936 : 0xfafbff);
+      drawingMaterial.color.set(dark ? 0x8a6a56 : 0xb08a72);
+    },
     resize(w, h, ratio = 1) {
       renderer.setPixelRatio(ratio);
       renderer.setSize(w, h, false);
