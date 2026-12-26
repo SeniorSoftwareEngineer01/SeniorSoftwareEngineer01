@@ -110,6 +110,14 @@ export function createWall(canvas, { preserveDrawingBuffer = false } = {}) {
   const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3();
   const dummy = new THREE.Object3D(), axis = new THREE.Vector3(), spin = new THREE.Quaternion();
 
+  const view = { base: new THREE.Vector3(), target: new THREE.Vector3(), scroll: 0, eased: 0 };
+  const aim = () => {
+    const e = view.eased;
+    camera.position.set(view.base.x + e * 1.4, view.base.y + e * 3.2, view.base.z - e * 3.4);
+    camera.lookAt(view.target.x, view.target.y + e * 1.2, 0);
+    camera.updateMatrixWorld();
+  };
+
   const locate = (nx, ny) => {
     ray.setFromCamera({ x: nx, y: ny }, camera);
     return ray.ray.intersectPlane(plane, hit) ? { x: hit.x, y: hit.y } : null;
@@ -128,11 +136,13 @@ export function createWall(canvas, { preserveDrawingBuffer = false } = {}) {
       portrait = w / h < 1;
       camera.aspect = w / h;
       camera.fov = portrait ? 44 : 34;
-      camera.position.set(portrait ? -1.5 : -2.6, -6.4, portrait ? 11 : 9.6);
-      camera.lookAt(portrait ? 0 : 0.1, 0, 0);
+      view.base.set(portrait ? -1.5 : -2.6, -6.4, portrait ? 11 : 9.6);
+      view.target.set(portrait ? 0 : 0.1, 0, 0);
       camera.updateProjectionMatrix();
-      camera.updateMatrixWorld();
+      aim();
     },
+    // Scrolling past the hero (0..1) tips the camera down over the wall.
+    scroll(p) { view.scroll = Math.min(1, Math.max(0, p)); },
     point(nx, ny) { const p = locate(nx, ny); pointer.on = !!p; if (p) Object.assign(pointer, p); },
     leave() { pointer.on = false; },
     ripple(nx, ny, t) { const p = locate(nx, ny); if (p) ripples.push({ ...p, t }); if (ripples.length > 5) ripples.shift(); },
@@ -163,6 +173,8 @@ export function createWall(canvas, { preserveDrawingBuffer = false } = {}) {
         });
         mesh.instanceMatrix.needsUpdate = true;
       }
+      view.eased += (view.scroll - view.eased) * (still ? 1 : 0.08);
+      aim();
       renderer.render(scene, camera);
     },
   };
