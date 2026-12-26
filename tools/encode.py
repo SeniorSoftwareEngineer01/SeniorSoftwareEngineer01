@@ -10,4 +10,3 @@ small[0].save(dst / "hero.webp", save_all=True, append_images=small[1:], duratio
               quality=48, method=4, allow_mixed=False, minimize_size=False)
 frames[0].save(dst / "hero-still.webp", quality=88, method=6)
 Image.open(src / "ground.png").convert("RGB").save(dst / "hero-ground.webp", quality=85, method=6)
-Image.open(src / "skills.png").convert("RGB").save(dst / "skills.webp", quality=90, method=6)
