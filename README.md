@@ -1,40 +1,28 @@
-<h1 align="center" style="color: #f59e0b;">👋 SeniorSoftwareEngineer01</h1>
-<h3 align="center">Frontend Engineer • مطور واجهة أمامية</h3>
+<a href="https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
+    <img src="assets/hero.webp" width="100%" alt="Senior Software Engineer. Frontend and interactive 3D. Star-shaped glazed tiles flip into place across a blueprint.">
+  </picture>
+</a>
+
+## Frontend, in three dimensions
+
+I'm a frontend engineer. I build interactive, three-dimensional interfaces for the web with **Three.js** and **WebGL**, and I care about two things in each one: that it looks beautiful and that it responds fast.
+
+The banner above was rendered from a real Three.js scene. **[Open the live version](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)**, move your pointer over the tiles, then click to send a wave through them.
+
+<div dir="rtl">
+
+## واجهات أمامية بثلاثة أبعاد
+
+أنا مطوّر واجهات أمامية. أبني للويب واجهات تفاعلية ثلاثية الأبعاد باستخدام **Three.js** و **WebGL**، ويهمّني في كل واجهة أمران: جمالها وسرعة استجابتها.
+
+البانر في الأعلى مصوَّر من مشهد Three.js حقيقي. **[افتح النسخة الحيّة](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)**، وحرّك المؤشر فوق البلاط، ثم انقر لتنطلق موجة بين القطع.
+
+</div>
+
+<img src="assets/skills.webp" width="100%" alt="HTML5, CSS3, JavaScript, TypeScript, React, Tailwind, Three.js, WebGL">
 
 <p align="center">
-  <a href="https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/">
-    <img src="https://img.shields.io/badge/3D_Experience- Live- f59e0b?style=for-the-badge&logo=three.js&logoColor=white" />
-  </a>
+  <a href="README.en.md">English</a> &nbsp;·&nbsp; <a href="README.ar.md">العربية</a> &nbsp;·&nbsp; <a href="tools/render.cjs">How the banner is rendered</a>
 </p>
-
-<p align="center">
-  🇸🇦 <strong><a href="#العربية">العربية</a></strong> &nbsp; | &nbsp; 🇬🇧 <strong><a href="#english">English</a></strong>
-</p>
-
----
-
-### المهارات (Frontend Only)
-
-HTML5 · CSS3 · JavaScript · TypeScript · React · Three.js · WebGL · Tailwind
-
----
-
-### اللغات
-
-🇸🇦 العربية | 🇬🇧 English
-
----
-
-## 🇸🇦 العربية
-
-مطور واجهة أمامية متخصص في بناء تجارب تفاعلية وثلاثية الأبعاد باستخدام **Three.js** و **WebGL**. أركز على الواجهات الجمالية السريعة الاستجابة.
-
----
-
-## 🇬🇧 English
-
-Frontend Engineer specialized in building interactive and three-dimensional experiences using **Three.js** and **WebGL**. I focus on aesthetic, fast-responsive interfaces.
-
----
-
-<h4 align="center">صنع بـ ❤️ من قبل SeniorSoftwareEngineer01</h4>
