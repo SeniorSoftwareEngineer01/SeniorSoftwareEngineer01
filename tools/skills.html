@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<title>Skills panel</title>
+<style>
+@font-face{font-family:"Reem Kufi";src:url(../assets/vendor/reem-kufi-latin.woff2);font-weight:400 700}
+body{margin:0;width:1600px;height:900px;position:relative;overflow:hidden;font:600 54px/1 "Reem Kufi"}
+canvas{width:1600px;height:900px;display:block}
+b{position:absolute;width:400px;text-align:center;color:#fff6e0;font-weight:600}
+</style>
+<script type="importmap">{"imports":{"three":"../assets/vendor/three.module.min.js"}}</script>
+<canvas></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from './svg-loader.js';
+import { starPoints, tileGeometry, glaze, light } from '../assets/zellige.js';
+
+const skills = await (await fetch('skills.json')).json();
+const COLORS = { amber: 0xf09c00, cobalt: 0x0a4be0, teal: 0x069a92 };
+const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1600, 900, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+light(scene, renderer);
+const camera = new THREE.OrthographicCamera(-8, 8, 4.5, -4.5, 0.1, 60);
+camera.position.set(0, 0, 20);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x123a9e, roughness: 1, envMapIntensity: 0.3 }));
+ground.position.z = -0.25;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const star = tileGeometry(starPoints(), 0.12), loader = new SVGLoader();
+skills.forEach(({ name, color, path }, n) => {
+  const x = -6 + (n % 4) * 4, y = n < 4 ? 2.45 : -1.9;
+  const tile = new THREE.Group();
+  const base = new THREE.Mesh(star, glaze({ color: COLORS[color] }));
+  base.scale.setScalar(3.1);
+
+  const shapes = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${path}"/></svg>`).paths.flatMap((p) => SVGLoader.createShapes(p));
+  const relief = new THREE.ExtrudeGeometry(shapes, { depth: 1.6, bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.12, bevelOffset: -0.12, bevelSegments: 2, curveSegments: 16 });
+  relief.translate(-12, -12, 0);
+  const logo = new THREE.Mesh(relief, glaze({ color: 0xfff3da, side: THREE.DoubleSide }));
+  logo.scale.set(0.062, -0.062, 0.062);
+  logo.position.z = 0.27;
+  for (const m of [base, logo]) { m.castShadow = m.receiveShadow = true; tile.add(m); }
+  tile.position.set(x, y, 0.3);
+  tile.rotation.set(-0.3, 0.2, 0);
+  scene.add(tile);
+
+  const label = document.createElement('b');
+  label.textContent = name;
+  label.style.left = (x + 6) * 100 + 'px';
+  label.style.top = 450 - y * 100 + 172 + 'px';
+  document.body.append(label);
+});
+renderer.render(scene, camera);
+await document.fonts.ready;
+window.ready = true;
+</script>

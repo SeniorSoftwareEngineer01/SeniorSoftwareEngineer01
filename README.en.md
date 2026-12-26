@@ -1,49 +1,20 @@
-<h1 align="center" style="color: #f59e0b;">👋 Welcome to My Profile</h1>
-<h3 align="center">Frontend Engineer | مطور واجهة أمامية</h3>
+<a href="https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
+    <img src="assets/hero.webp" width="100%" alt="Senior Software Engineer. Frontend and interactive 3D. Star-shaped glazed tiles flip into place across a blueprint.">
+  </picture>
+</a>
 
-<p align="center">
-  🇸🇦 <a href="README.ar.md">العربية</a> &nbsp;|&nbsp; 🇬🇧 <a href="README.md">English / العربية</a>
-</p>
+## Frontend, in three dimensions
 
-<p align="center">
-  <a href="https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/">
-    <img src="https://img.shields.io/badge/3D_Experience- Live- f59e0b?style=for-the-badge&logo=three.js&logoColor=white" />
-  </a>
-</p>
+I'm a frontend engineer. I build interactive, three-dimensional interfaces for the web with **Three.js** and **WebGL**, and I care about two things in each one: that it looks beautiful and that it responds fast.
 
----
+The banner above was rendered from a real Three.js scene. **[Open the live version](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)**, move your pointer over the tiles, then click to send a wave through them.
 
-## 👨‍💻 About Me
+## What I work with
 
-Frontend Engineer specialized in building interactive and three-dimensional experiences using **Three.js** and **WebGL**. I focus on aesthetic, fast-responsive interfaces.
+<img src="assets/skills.webp" width="100%" alt="HTML5, CSS3, JavaScript, TypeScript, React, Tailwind, Three.js, WebGL">
 
-🔹 Technologies: **HTML5 • CSS3 • JavaScript • TypeScript • React • Three.js**  
-🔹 Languages: **Arabic • English**
+I speak Arabic and English.
 
----
-
-## 🛠️ Skills (Frontend Only)
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,javascript,typescript,react,tailwind,threejs&perline=8" />
-</p>
-
----
-
-## 🚀 Interactive Experience
-
-[Launch the 3D experience](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)
-
----
-
-## 📫 Contact Me
-
-<p align="center">
-  <a href="https://github.com/SeniorSoftwareEngineer01">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</p>
-
----
-
-<h4 align="center">Made with ❤️ by SeniorSoftwareEngineer01</h4>
+[العربية](README.ar.md)

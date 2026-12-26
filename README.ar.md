@@ -1,49 +1,28 @@
-<h1 align="center" style="color: #f59e0b;">👋 مرحباً بك في بروفايلي</h1>
-<h3 align="center">مطور واجهة أمامية | Frontend Engineer</h3>
+<a href="https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
+    <img src="assets/hero.webp" width="100%" alt="Senior Software Engineer. واجهات أمامية وتجارب ثلاثية الأبعاد. بلاطات زليج نجمية تنقلب وتستقر في أماكنها فوق رسم تخطيطي.">
+  </picture>
+</a>
 
-<p align="center">
-  🇸🇦 <a href="README.md">العربية / English</a> &nbsp;|&nbsp; 🇬🇧 <a href="README.en.md">English</a>
-</p>
+<div dir="rtl">
 
-<p align="center">
-  <a href="https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/">
-    <img src="https://img.shields.io/badge/تجربة_ثلاثية_الأبعاد- Live- f59e0b?style=for-the-badge&logo=three.js&logoColor=white" />
-  </a>
-</p>
+## واجهات أمامية بثلاثة أبعاد
 
----
+أنا مطوّر واجهات أمامية. أبني للويب واجهات تفاعلية ثلاثية الأبعاد باستخدام **Three.js** و **WebGL**، ويهمّني في كل واجهة أمران: جمالها وسرعة استجابتها.
 
-## 👨‍💻 عني
+البانر في الأعلى مصوَّر من مشهد Three.js حقيقي. **[افتح النسخة الحيّة](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)**، وحرّك المؤشر فوق البلاط، ثم انقر لتنطلق موجة بين القطع.
 
-مطور واجهة أمامية متخصص في بناء تجارب تفاعلية وثلاثية الأبعاد باستخدام **Three.js** و **WebGL**. أركز على الواجهات الجمالية السريعة الاستجابة.
+## التقنيات التي أعمل بها
 
-🔹 التقنيات: **HTML5 • CSS3 • JavaScript • TypeScript • React • Three.js**  
-🔹 اللغتان: **العربية • الإنجليزية**
+</div>
 
----
+<img src="assets/skills.webp" width="100%" alt="HTML5, CSS3, JavaScript, TypeScript, React, Tailwind, Three.js, WebGL">
 
-## 🛠️ المهارات (واجهة أمامية فقط)
+<div dir="rtl">
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,javascript,typescript,react,tailwind,threejs&perline=8" />
-</p>
+أتحدث العربية والإنجليزية.
 
----
+[English](README.en.md)
 
-## 🚀 التجربة التفاعلية
-
-[انطلق إلى التجربة ثلاثية الأبعاد](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)
-
----
-
-## 📫 تواصل معي
-
-<p align="center">
-  <a href="https://github.com/SeniorSoftwareEngineer01">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</p>
-
----
-
-<h4 align="center">صنع بـ ❤️ من قبل SeniorSoftwareEngineer01</h4>
+</div>
