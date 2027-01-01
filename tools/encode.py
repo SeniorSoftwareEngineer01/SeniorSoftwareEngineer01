@@ -15,7 +15,7 @@ Image.open(src / "ground.png").convert("RGB").save(dst / "hero-ground.webp", qua
 work = Image.new("RGB", (1600, 1200))
 for n, p in enumerate(sorted(src.glob("panel-*.png"))):
     im = Image.open(p).convert("RGB")
-    im = im.crop((267, 0, 1333, 800)).resize((800, 600), Image.LANCZOS)
+    im = im.crop((493, 0, 1559, 800) if n == 1 else (267, 0, 1333, 800)).resize((800, 600), Image.LANCZOS)
     cell = Image.new("RGB", (800, 600), im.getpixel((2, 2)))
     cell.paste(im, (0, 80 if n == 3 else 0))
     work.paste(cell, (n % 2 * 800, n // 2 * 600))

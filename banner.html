@@ -41,7 +41,7 @@ window.frame = (t) => {
 window.panel = (s, ground, t) => {
   document.body.classList.add('plain');
   document.body.style.background = ground;
-  tiles.state.dir = 0; tiles.state.s = s;
+  tiles.state.dir = s === 4 ? 0.6 : 0; tiles.state.s = s;   // the page turns a little to lose its glare
   tiles.render(t, true);
 };
 window.frame(0);
