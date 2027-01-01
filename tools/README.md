@@ -1,18 +1,15 @@
 # How the images are made
 
-- **Banner** (`assets/hero.webp`, `hero-still.webp`, `hero-ground.webp`): rendered from the same Three.js scene as the portfolio. `banner.html#banner` sets the title over the wall.
+The README images come from the same Three.js tiles as the portfolio (`assets/tiles.js`), staged by `banner.html`:
 
-  ```sh
-  npm i playwright && npx playwright install chromium
-  node tools/render.cjs frames && python3 tools/encode.py frames
-  ```
+- `assets/hero.webp`, `hero-still.webp`: the banner.
+- `assets/hero-ground.webp`: the gate without text, shown when a browser has no WebGL.
+- `assets/work.webp`: four chapters side by side.
 
-- **Skills panel** (`assets/skills.webp`): eight glazed zellige tiles drawn with Pillow. It needs TTF copies of the two web fonts in `tools/fonts/`:
+```sh
+npm i playwright && npx playwright install chromium
+pip install pillow
+node tools/render.cjs frames && python3 tools/encode.py frames
+```
 
-  ```sh
-  pip install pillow fonttools brotli
-  python3 -c "from fontTools.ttLib import TTFont as T
-  for n in ['source-serif-latin','markazi-arabic']:
-      f=T('assets/vendor/'+n+'.woff2'); f.flavor=None; f.save('tools/fonts/'+n+'.ttf')"
-  python3 tools/skills.py assets/skills.webp
-  ```
+Fonts are Kufam and Readex Pro (SIL Open Font License). Scroll and counters use GSAP, under its [standard licence](https://gsap.com/standard-license).

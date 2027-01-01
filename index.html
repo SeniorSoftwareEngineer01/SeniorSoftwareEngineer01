@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marwan Mezouar · Software & AI Engineer</title>
-<meta name="claude:search" content="A portfolio for a software and AI engineer in English, French and Arabic. Visitors read about local language models, fine-tuning, retrieval, inference engines and mapping systems, play with a 3D neural network built from Moroccan zellige tiles, and browse selected projects. It opens on an interactive 3D tile wall in warm ivory and clay, with arch-shaped cards that tilt in 3D.">
+<title>Marwan Mezouar · Software &amp; AI Engineer</title>
+<meta name="claude:search" content="A portfolio for a software and AI engineer in English, French and Arabic. Visitors scroll through a 3D Moroccan gate of glazed zellige tiles, and the same tiles rebuild themselves into each project: layers of a language model, a document, a city route, a voice, and any word the visitor types. Bold blocks of clay, emerald, cobalt and saffron.">
 <meta name="description" content="Marwan Mezouar, software and AI engineer: local LLMs, fine-tuning, Arabic RAG, inference engines and GIS. Ingénieur logiciel et IA. مروان مزوار، مهندس برمجيات وذكاء اصطناعي.">
-<meta property="og:title" content="Marwan Mezouar · Software & AI Engineer">
+<meta name="theme-color" content="#a8401f">
+<meta property="og:title" content="Marwan Mezouar · Software &amp; AI Engineer">
 <meta property="og:image" content="https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/assets/hero-still.webp">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23d97757' d='M5 5h22v22H5z'/><path fill='%23d97757' transform='rotate(45 16 16)' d='M5 5h22v22H5z'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%23c4512d'><path d='M5 5h22v22H5z'/><path transform='rotate(45 16 16)' d='M5 5h22v22H5z'/></svg>">
+<link rel="preload" href="assets/vendor/kufam-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script>
 // English unless the visitor picked another language before.
@@ -18,199 +20,132 @@
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
 <body>
+<a class="skip" href="#engine"><span lang="en">Skip to the work</span><span lang="fr">Aller aux projets</span><span lang="ar">انتقل إلى المشاريع</span></a>
+<canvas id="tiles" aria-hidden="true"></canvas>
 
 <header class="bar">
-  <a class="brand" href="#top">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v22H5z"/><path transform="rotate(45 16 16)" d="M5 5h22v22H5z"/></svg>
-    <span lang="en">Marwan Mezouar</span><span lang="fr">Marwan Mezouar</span><span lang="ar">مروان مزوار</span>
-  </a>
+  <a class="brand" href="#top"><span lang="en">Marwan Mezouar</span><span lang="fr">Marwan Mezouar</span><span lang="ar">مروان مزوار</span></a>
   <nav>
+    <a href="#engine"><span lang="en">Work</span><span lang="fr">Projets</span><span lang="ar">المشاريع</span></a>
     <a href="#expertise"><span lang="en">Expertise</span><span lang="fr">Expertise</span><span lang="ar">الخبرات</span></a>
-    <a href="#lab"><span lang="en">3D lab</span><span lang="fr">Labo 3D</span><span lang="ar">المختبر</span></a>
-    <a href="#work"><span lang="en">Work</span><span lang="fr">Projets</span><span lang="ar">المشاريع</span></a>
     <a href="#contact"><span lang="en">Contact</span><span lang="fr">Contact</span><span lang="ar">تواصل</span></a>
   </nav>
   <div class="langs" role="group" aria-label="Language">
     <button type="button" data-set="en" aria-label="English">EN</button>
     <button type="button" data-set="fr" aria-label="Français">FR</button>
-    <button type="button" data-set="ar" aria-label="العربية" class="ar">ع</button>
+    <button type="button" data-set="ar" aria-label="العربية">ع</button>
   </div>
 </header>
+<main>
 
-<section class="hero" id="top">
-  <canvas id="wall" aria-hidden="true"></canvas>
-  <div class="hero-text">
-    <p class="name"><span lang="en">Marwan Mezouar</span><span lang="fr">Marwan Mezouar</span><span lang="ar">مروان مزوار</span></p>
-    <h1><span lang="en">Software &amp; AI<br>Engineer</span><span lang="fr">Ingénieur<br>logiciel &amp; IA</span><span lang="ar">مهندس برمجيات<br>وذكاء اصطناعي</span></h1>
-    <p class="lead">
-      <span lang="en">I build AI that runs where the data lives: local language models, fine-tuned for Arabic and Darija, inside real systems for documents, maps and operations.</span>
-      <span lang="fr">Je construis une IA qui tourne là où vivent les données : des modèles de langue locaux, affinés pour l'arabe et la darija, au cœur de vrais systèmes pour les documents, les cartes et les opérations.</span>
-      <span lang="ar">أبني ذكاءً اصطناعياً يعمل حيث توجد البيانات: نماذج لغوية محلية، مضبوطة للعربية والدارجة، داخل أنظمة حقيقية للوثائق والخرائط والعمليات.</span>
-    </p>
-    <ul class="chips hero-chips" dir="ltr">
-      <li>Fine-tuning</li><li>Local LLMs</li><li>Arabic RAG</li><li>Inference engines</li><li>GIS</li>
-    </ul>
-    <p class="hint"><span lang="en">Move over the tiles, click to send a wave.</span><span lang="fr">Survolez les carreaux, cliquez pour lancer une vague.</span><span lang="ar">مرّر المؤشر فوق البلاط، وانقر لتنطلق موجة.</span></p>
-  </div>
+<section id="top" class="ch gate clay">
+  <div class="stick"><div class="body">
+    <h1><span lang="en">I build AI that runs where the data lives</span><span lang="fr">Je construis une IA qui tourne là où vivent les données</span><span lang="ar">أبني ذكاءً اصطناعياً يعمل حيث توجد البيانات</span></h1>
+    <p class="lead"><span lang="en">Software and AI engineer from Morocco. Local language models for Arabic and Darija, inside real systems for documents, maps and operations.</span><span lang="fr">Ingénieur logiciel et IA, du Maroc. Des modèles de langue locaux pour l'arabe et la darija, dans de vrais systèmes pour les documents, les cartes et les opérations.</span><span lang="ar">مهندس برمجيات وذكاء اصطناعي من المغرب. نماذج لغوية محلية للعربية والدارجة، داخل أنظمة حقيقية للوثائق والخرائط والعمليات.</span></p>
+    <p class="acts"><a class="button" href="#engine"><span lang="en">See the work</span><span lang="fr">Voir les projets</span><span lang="ar">شاهد المشاريع</span></a><a class="plain" href="#contact"><span lang="en">Contact me</span><span lang="fr">Me contacter</span><span lang="ar">تواصل معي</span></a></p>
+  </div></div>
 </section>
 
-<section class="band" id="about">
-  <div class="wrap two">
-    <h2><span lang="en">An engineer first</span><span lang="fr">Ingénieur avant tout</span><span lang="ar">مهندس قبل كل شيء</span></h2>
-    <div>
-      <p><span lang="en">My work sits where four fields meet: advanced software engineering, offline AI, spatial intelligence (GIS, photogrammetry and remote sensing), and writing in Arabic. I go from the model to the product: preparing data, fine-tuning and training, quantizing and serving, then wiring the result into an application people use every day.</span><span lang="fr">Mon travail se situe à la rencontre de quatre domaines : le génie logiciel avancé, l'IA hors ligne, l'intelligence spatiale (SIG, photogrammétrie et télédétection) et l'écriture en arabe. Je vais du modèle au produit : préparer les données, affiner et entraîner, quantifier et servir, puis intégrer le résultat dans une application utilisée au quotidien.</span><span lang="ar">يقع عملي حيث تلتقي أربعة مجالات: الهندسة البرمجية المتقدمة، والذكاء الاصطناعي المحلي (Offline AI)، والذكاء المكاني (نظم المعلومات الجغرافية والمسح الفوتوغراميتري والاستشعار عن بعد)، والكتابة بالعربية. أشتغل من النموذج إلى المنتج: إعداد البيانات، والضبط الدقيق والتدريب، والكمّنة والتشغيل، ثم دمج النتيجة في تطبيق يستعمله الناس كل يوم.</span></p>
-      <ul class="principles">
-        <li><b><span lang="en">Private by design.</span><span lang="fr">Privé dès la conception.</span><span lang="ar">الخصوصية من الأساس.</span></b> <span lang="en">Models run on the user's machine, so sensitive documents never leave it, without giving up speed.</span><span lang="fr">Les modèles tournent sur la machine de l'utilisateur : les documents sensibles n'en sortent jamais, sans sacrifier la vitesse.</span><span lang="ar">تعمل النماذج على جهاز المستخدم، فلا تغادره الوثائق الحساسة، دون التنازل عن السرعة.</span></li>
-        <li><b><span lang="en">Measured, not assumed.</span><span lang="fr">Mesuré, pas supposé.</span><span lang="ar">القياس لا الافتراض.</span></b> <span lang="en">Each claim comes with a test, a benchmark or an independent verifier.</span><span lang="fr">Chaque affirmation s'appuie sur un test, un benchmark ou un vérificateur indépendant.</span><span lang="ar">كل ادعاء يرافقه اختبار أو قياس أو مدقق مستقل.</span></li>
-        <li><b><span lang="en">From prototype to team.</span><span lang="fr">Du prototype à l'équipe.</span><span lang="ar">من النموذج الأولي إلى الفريق.</span></b> <span lang="en">I prototype fast and lead engineering teams, with an eye on the decision the software has to support.</span><span lang="fr">Je prototype vite et je dirige des équipes d'ingénieurs, sans perdre de vue la décision que le logiciel doit servir.</span><span lang="ar">أبني النماذج الأولية بسرعة وأقود فرقاً هندسية، مع فهم القرار الذي يجب أن يخدمه البرنامج.</span></li>
-      </ul>
+<section id="about" class="ch high plaster">
+  <div class="stick"><div class="body">
+    <h2><span lang="en">From the model to the product</span><span lang="fr">Du modèle au produit</span><span lang="ar">من النموذج إلى المنتج</span></h2>
+    <p class="lead"><span lang="en">I prepare the data, fine-tune and train, quantize and serve, then put the result in an application people use every day. My work joins software engineering, offline AI, spatial intelligence and writing in Arabic.</span><span lang="fr">Je prépare les données, j'affine et j'entraîne, je quantifie et je sers, puis j'intègre le résultat dans une application utilisée au quotidien. Mon travail réunit génie logiciel, IA hors ligne, intelligence spatiale et écriture en arabe.</span><span lang="ar">أُعدّ البيانات، وأضبط النموذج وأدرّبه، وأكمّنه وأشغّله، ثم أضع النتيجة في تطبيق يستعمله الناس كل يوم. يجمع عملي الهندسة البرمجية والذكاء الاصطناعي المحلي والذكاء المكاني والكتابة بالعربية.</span></p>
+  </div></div>
+</section>
+
+<section id="engine" class="ch side night">
+  <div class="stick"><div class="body">
+    <h2 dir="ltr">mod-engine</h2>
+    <p class="lead"><span lang="en">A Rust inference engine for Gemma 4 that needs little memory, because it reads the model one layer at a time.</span><span lang="fr">Un moteur d'inférence en Rust pour Gemma 4, peu gourmand en mémoire, car il lit le modèle couche par couche.</span><span lang="ar">محرك استدلال بلغة Rust لنماذج Gemma 4 يكتفي بذاكرة صغيرة، لأنه يقرأ النموذج طبقةً طبقة.</span></p>
+    <p><span lang="en">I wrote the GGUF parser, tokenizer, quantized kernels, sampler and streaming HTTP server by hand, with one runtime dependency.</span><span lang="fr">J'ai écrit à la main l'analyseur GGUF, le tokeniseur, les noyaux quantifiés, l'échantillonneur et le serveur HTTP en streaming, avec une seule dépendance.</span><span lang="ar">كتبتُ بنفسي محلّل GGUF والمقطِّع والنوى المكمّاة والمُعايِن وخادم HTTP المتدفق، باعتماد واحد فقط وقت التشغيل.</span></p>
+    <p class="tools" dir="ltr">Rust, GGUF, quantized kernels, SSE</p>
+  </div></div>
+</section>
+
+<section id="documents" class="ch side emerald">
+  <div class="stick"><div class="body">
+    <h2><span lang="en">Documents that answer</span><span lang="fr">Des documents qui répondent</span><span lang="ar">وثائق تجيب</span></h2>
+    <h3><span lang="en">Wathiq</span><span lang="fr">Wathiq</span><span lang="ar">وثيق</span></h3>
+    <p><span lang="en">A private assistant for a company's files. It reads PDF, Word, Excel, PowerPoint and scans in Arabic and French, computes table figures from the file instead of guessing, and cites its sources. It runs on one Windows PC and serves phones on the same <bdi class="nw">Wi-Fi</bdi>.</span><span lang="fr">Un assistant privé pour les fichiers d'une entreprise. Il lit PDF, Word, Excel, PowerPoint et scans en arabe et en français, calcule les chiffres des tableaux depuis le fichier au lieu de les deviner, et cite ses sources. Il tourne sur un seul PC Windows et sert les téléphones du même <bdi class="nw">Wi-Fi</bdi>.</span><span lang="ar">مساعد خاص بملفات الشركة. يقرأ PDF وWord وExcel وPowerPoint والأوراق الممسوحة بالعربية والفرنسية، ويحسب أرقام الجداول من الملف بدل تخمينها، ويذكر مصادره. يعمل على حاسوب ويندوز واحد ويخدم الهواتف على شبكة <bdi class="nw">Wi-Fi</bdi> نفسها.</span></p>
+    <p class="tools" dir="ltr">llama.cpp, Qwen3.5, EmbeddingGemma, Kotlin</p>
+    <h3><span lang="en">No Paper</span><span lang="fr">No Paper</span><span lang="ar">لا ورقة</span></h3>
+    <p><span lang="en">Turns paper into editable Word, Excel and searchable PDF. It straightens photos, lifts stamps and signatures off the page, rebuilds ruled tables, and keeps a chained journal that exposes any later change.</span><span lang="fr">Transforme le papier en Word, Excel et PDF consultables. Il redresse les photos, détache cachets et signatures de la page, reconstruit les tableaux et tient un journal chaîné qui révèle toute modification ultérieure.</span><span lang="ar">يحوّل الورق إلى Word وExcel وPDF قابل للبحث. يقوّم الصور، ويفصل الأختام والتوقيعات عن الصفحة، ويعيد بناء الجداول، ويحفظ سجلاً متسلسلاً يكشف أي تعديل لاحق.</span></p>
+    <p class="tools" dir="ltr">OCR, computer vision, Python, Docker</p>
+  </div></div>
+</section>
+
+<section id="routes" class="ch side cobalt">
+  <div class="stick"><div class="body">
+    <h2><span lang="en">Same riders, fewer kilometres</span><span lang="fr">Mêmes passagers, moins de kilomètres</span><span lang="ar">الركاب أنفسهم، وكيلومترات أقل</span></h2>
+    <p class="km"><output id="km">81</output> <span lang="en">km</span><span lang="fr">km</span><span lang="ar">كم</span></p>
+    <div class="switch" role="group" aria-label="Route plan">
+      <button type="button" data-plan="0" aria-pressed="false"><span lang="en">One by one</span><span lang="fr">Un par un</span><span lang="ar">واحداً تلو الآخر</span></button>
+      <button type="button" data-plan="1" aria-pressed="true"><span lang="en">Planned</span><span lang="fr">Planifié</span><span lang="ar">بعد التخطيط</span></button>
     </div>
-  </div>
+    <p><span lang="en">Smart Bus Routing plans and tracks passenger fleets. On a demo day in Casablanca, on real OpenStreetMap roads, the plan drives 81 km instead of 151, with every rider served. Operator, driver and rider apps share one Flutter codebase.</span><span lang="fr">Smart Bus Routing planifie et suit les flottes de passagers. Sur une journée de démonstration à Casablanca, sur les vraies routes d'OpenStreetMap, le plan parcourt 81 km au lieu de 151, avec tous les passagers servis. Les applications opérateur, chauffeur et passager partagent une seule base Flutter.</span><span lang="ar">يخطط Smart Bus Routing مسارات أساطيل الركاب ويتتبعها. في يوم تجريبي بالدار البيضاء، على طرق OpenStreetMap الحقيقية، تقطع الخطة 81 كم بدل 151، مع خدمة كل الركاب. وتشترك تطبيقات المشغّل والسائق والراكب في قاعدة Flutter واحدة.</span></p>
+    <p class="tools" dir="ltr">ALNS, OR-Tools, OSRM, Flutter, WebSocket</p>
+    <p class="small only-live"><span lang="en">The tile map is an illustration, not the Casablanca route.</span><span lang="fr">La carte en carreaux est une illustration, pas le trajet de Casablanca.</span><span lang="ar">خريطة البلاط رسم توضيحي، وليست مسار الدار البيضاء.</span></p>
+  </div></div>
 </section>
 
-<section id="expertise">
-  <div class="wrap">
+<section id="meetings" class="ch low saffron">
+  <div class="stick"><div class="body">
+    <div class="split"><h2><span lang="en">Meetings in, decisions out</span><span lang="fr">Des réunions aux décisions</span><span lang="ar">من الاجتماع إلى القرار</span></h2>
+    <div><p class="lead"><span lang="en">Sovereign Meeting Agent transcribes meetings in Arabic with mixed English, then finds the summary, decisions and tasks. All of it runs on a CPU, on your own machine.</span><span lang="fr">Sovereign Meeting Agent transcrit les réunions en arabe mêlé d'anglais, puis en tire le résumé, les décisions et les tâches. Tout tourne sur un CPU, sur votre propre machine.</span><span lang="ar">يفرّغ Sovereign Meeting Agent الاجتماعات بالعربية الممزوجة بالإنجليزية، ثم يستخرج الملخص والقرارات والمهام. كل ذلك على المعالج، وعلى جهازك أنت.</span></p>
+    <p><span lang="en">Every model is checksum-verified, and a network guard keeps each connection on localhost.</span><span lang="fr">Chaque modèle est vérifié par empreinte, et une garde réseau maintient toute connexion sur la machine.</span><span lang="ar">يُتحقق من بصمة كل نموذج، ويُبقي حارس الشبكة كل اتصال داخل الجهاز.</span></p>
+    <p class="tools" dir="ltr">whisper.cpp, llama.cpp, FastAPI, React RTL</p></div></div>
+  </div></div>
+</section>
+
+<section id="darija" class="ch low clay">
+  <div class="stick"><div class="body">
+    <div class="split"><div><h2><span lang="en">Teaching models Darija</span><span lang="fr">Apprendre la darija aux modèles</span><span lang="ar">تعليم النماذج الدارجة</span></h2>
+    <p><span lang="en">I'm building a dataset to fine-tune a model that understands and writes Moroccan Darija, a language most models still handle poorly.</span><span lang="fr">Je constitue un jeu de données pour affiner un modèle qui comprend et écrit la darija marocaine, une langue que la plupart des modèles maîtrisent encore mal.</span><span lang="ar">أبني مجموعة بيانات لضبط نموذج يفهم الدارجة المغربية ويكتبها، وهي لغة ما زالت أغلب النماذج تتعثر فيها.</span></p></div>
+    <form id="write" class="only-live"><label for="word"><span lang="en">Write a word and the tiles will spell it</span><span lang="fr">Écrivez un mot, les carreaux le composent</span><span lang="ar">اكتب كلمة، والبلاط يرسمها</span></label>
+      <input id="word" type="text" maxlength="12" dir="auto" autocomplete="off" spellcheck="false" value="دارجة">
+      <p class="tries"><button type="button" lang="ar-MA" data-word="سلام">سلام</button><button type="button" lang="ar-MA" data-word="زوين">زوين</button><button type="button" data-word="Merhba">Merhba</button></p></form></div>
+  </div></div>
+</section>
+
+<section id="expertise" class="ch index plaster">
+  <div class="stick"><div class="body">
     <h2><span lang="en">Expertise</span><span lang="fr">Expertise</span><span lang="ar">الخبرات</span></h2>
-    <div class="arches">
-      <article class="arch clay tilt">
-        <div class="door"><svg viewBox="-1 -1 2 2" aria-hidden="true"><use href="#khatam"/></svg></div>
-        <h3><span lang="en">AI &amp; language models</span><span lang="fr">IA &amp; modèles de langue</span><span lang="ar">الذكاء الاصطناعي والنماذج اللغوية</span></h3>
-        <p><span lang="en">Fine-tuning (LoRA, QLoRA) and training, dataset building, evaluation, quantization to GGUF, and serving with llama.cpp, Ollama, Unsloth Studio or my own Rust engine. Arabic RAG that respects RTL and resolves entities; speech with whisper; OCR with GLM-OCR and Qari-OCR; vector search with pgvector (HNSW) and sqlite-vss; tool-using agents.</span><span lang="fr">Affinage (LoRA, QLoRA) et entraînement, constitution de jeux de données, évaluation, quantification en GGUF, et service avec llama.cpp, Ollama, Unsloth Studio ou mon propre moteur en Rust. RAG arabe qui respecte le sens de lecture et résout les entités ; parole avec whisper ; OCR avec GLM-OCR et Qari-OCR ; recherche vectorielle avec pgvector (HNSW) et sqlite-vss ; agents qui utilisent des outils.</span><span lang="ar">الضبط الدقيق (LoRA وQLoRA) والتدريب، وبناء مجموعات البيانات، والتقييم، والكمّنة إلى GGUF، والتشغيل عبر llama.cpp وOllama وUnsloth Studio أو محرّكي الخاص بلغة Rust. استرجاع معزز (RAG) عربي يراعي اتجاه الكتابة ويحل الكيانات، والتعرف على الكلام عبر whisper، والتعرف الضوئي عبر GLM-OCR وQari-OCR، والبحث الدلالي عبر pgvector (HNSW) وsqlite-vss، ووكلاء يستعملون الأدوات.</span></p>
-        <ul class="chips" dir="ltr"><li>Qwen</li><li>Gemma</li><li>LFM</li><li>llama.cpp</li><li>Unsloth</li><li>faster-whisper</li><li>LangChain</li><li>ComfyUI</li></ul>
-      </article>
-      <article class="arch kraft tilt">
-        <div class="door"><svg viewBox="-1 -1 2 2" aria-hidden="true"><use href="#khatam"/></svg></div>
-        <h3><span lang="en">Software engineering</span><span lang="fr">Génie logiciel</span><span lang="ar">هندسة البرمجيات</span></h3>
-        <p><span lang="en">Backends, APIs and full products across several languages: Python services, Rust systems code, Go desktop apps, TypeScript on Node and Bun, Laravel, Kotlin with Jetpack Compose, Flutter for phone, desktop and web, and Unity for spatial AR.</span><span lang="fr">Backends, API et produits complets dans plusieurs langages : services Python, code système en Rust, applications de bureau en Go, TypeScript sur Node et Bun, Laravel, Kotlin avec Jetpack Compose, Flutter pour mobile, bureau et web, et Unity pour la réalité augmentée spatiale.</span><span lang="ar">خوادم وواجهات برمجية ومنتجات كاملة بعدة لغات: خدمات Python، وبرمجة أنظمة بلغة Rust، وتطبيقات حاسوب بلغة Go، وTypeScript على Node وBun، وLaravel، وKotlin مع Jetpack Compose، وFlutter للهاتف والحاسوب والويب، وUnity للواقع المعزز المكاني.</span></p>
-        <ul class="chips" dir="ltr"><li>FastAPI</li><li>Rust</li><li>Go</li><li>Next.js</li><li>Laravel</li><li>Kotlin</li><li>Flutter</li><li>Unity 6</li></ul>
-      </article>
-      <article class="arch slate tilt">
-        <div class="door"><svg viewBox="-1 -1 2 2" aria-hidden="true"><use href="#khatam"/></svg></div>
-        <h3><span lang="en">Spatial intelligence</span><span lang="fr">Intelligence spatiale</span><span lang="ar">الذكاء المكاني</span></h3>
-        <p><span lang="en">Spatial and hybrid databases that join geography with semantic retrieval; interactive maps; routing on real roads and fleet optimization; and photogrammetry that fuses DJI Mavic 3 aerial surveys with 360° ground imagery. I also contribute to QGIS translation and documentation in Arabic.</span><span lang="fr">Bases de données spatiales et hybrides qui relient la géographie à la recherche sémantique ; cartes interactives ; calcul d'itinéraires sur routes réelles et optimisation de flottes ; photogrammétrie qui fusionne les relevés aériens d'un DJI Mavic 3 avec l'imagerie au sol à 360°. Je contribue aussi à la traduction et à la documentation de QGIS en arabe.</span><span lang="ar">قواعد بيانات مكانية وهجينة تربط الجغرافيا بالاسترجاع الدلالي، وخرائط تفاعلية، وحساب المسارات على الطرق الحقيقية وتحسين الأساطيل، ومسح فوتوغراميتري يدمج التصوير الجوي بطائرة DJI Mavic 3 مع التصوير الأرضي بزاوية 360 درجة. وأساهم في تعريب QGIS وتوثيقه.</span></p>
-        <ul class="chips" dir="ltr"><li>PostGIS</li><li>QGIS</li><li>MapLibre GL</li><li>deck.gl</li><li>OSRM</li><li>OR-Tools</li></ul>
-      </article>
-      <article class="arch ivory tilt">
-        <div class="door"><svg viewBox="-1 -1 2 2" aria-hidden="true"><use href="#khatam"/></svg></div>
-        <h3><span lang="en">Systems &amp; delivery</span><span lang="fr">Systèmes &amp; livraison</span><span lang="ar">الأنظمة والتسليم</span></h3>
-        <p><span lang="en">Linux across the board, from Arch and Fedora Silverblue to Ubuntu LTS and Rocky, plus Windows. Containers, automation pipelines and CI that ship installers for Windows and Android. Isolated, encrypted, open-source stacks for sensitive work, and technical documentation typeset in LaTeX.</span><span lang="fr">Linux sous toutes ses formes, d'Arch et Fedora Silverblue à Ubuntu LTS et Rocky, plus Windows. Conteneurs, chaînes d'automatisation et CI qui livrent des installeurs pour Windows et Android. Des piles open source isolées et chiffrées pour le travail sensible, et une documentation technique composée en LaTeX.</span><span lang="ar">بيئات Linux بأنواعها، من Arch وFedora Silverblue إلى Ubuntu LTS وRocky، إضافة إلى Windows. حاويات وخطوط أتمتة وتكامل مستمر يُخرج حزم التثبيت لويندوز وأندرويد. مكدسات مفتوحة المصدر معزولة ومشفّرة للعمل الحساس، وتوثيق تقني منضّد بـ LaTeX.</span></p>
-        <ul class="chips" dir="ltr"><li>Docker</li><li>n8n</li><li>GitHub Actions</li><li>PostgreSQL</li><li>LaTeX</li></ul>
-      </article>
-    </div>
-  </div>
+    <div class="row"><h3><span lang="en">AI and language models</span><span lang="fr">IA et modèles de langue</span><span lang="ar">الذكاء الاصطناعي والنماذج اللغوية</span></h3><div><p><span lang="en">Fine-tuning (LoRA, QLoRA) and training, datasets, evaluation, GGUF quantization and serving. Arabic RAG that respects reading direction and resolves entities, speech, OCR, vector search and agents that use tools.</span><span lang="fr">Affinage (LoRA, QLoRA) et entraînement, jeux de données, évaluation, quantification GGUF et mise en service. RAG arabe qui respecte le sens de lecture et résout les entités, parole, OCR, recherche vectorielle et agents qui utilisent des outils.</span><span lang="ar">الضبط الدقيق (LoRA وQLoRA) والتدريب، وبناء البيانات، والتقييم، والكمّنة إلى GGUF، والتشغيل. استرجاع عربي يراعي اتجاه الكتابة ويحل الكيانات، والكلام، والتعرف الضوئي، والبحث الدلالي، ووكلاء يستعملون الأدوات.</span></p><p class="tools" dir="ltr">Qwen, Gemma, LFM, llama.cpp, Ollama, Unsloth, faster-whisper, GLM-OCR, Qari-OCR, pgvector, sqlite-vss, LangChain, ComfyUI</p></div></div>
+    <div class="row"><h3><span lang="en">Software engineering</span><span lang="fr">Génie logiciel</span><span lang="ar">هندسة البرمجيات</span></h3><div><p><span lang="en">Backends, APIs and full products: Python services, Rust systems code, Go desktop apps, mobile apps, web, and Unity for spatial AR.</span><span lang="fr">Backends, API et produits complets : services Python, code système en Rust, applications de bureau en Go, applications mobiles, web, et Unity pour la réalité augmentée spatiale.</span><span lang="ar">خوادم وواجهات برمجية ومنتجات كاملة: خدمات Python، وبرمجة أنظمة بلغة Rust، وتطبيقات حاسوب بلغة Go، وتطبيقات هاتف وويب، وUnity للواقع المعزز المكاني.</span></p><p class="tools" dir="ltr">FastAPI, Rust, Go, TypeScript, Node, Bun, Next.js, Laravel, Kotlin, Jetpack Compose, Flutter, Unity 6</p></div></div>
+    <div class="row"><h3><span lang="en">Spatial intelligence</span><span lang="fr">Intelligence spatiale</span><span lang="ar">الذكاء المكاني</span></h3><div><p><span lang="en">Databases that join geography with semantic search, routing on real roads, and photogrammetry that fuses drone surveys with 360° ground imagery. I also contribute to the Arabic translation of QGIS.</span><span lang="fr">Des bases qui relient géographie et recherche sémantique, le calcul d'itinéraires sur routes réelles, et une photogrammétrie qui fusionne relevés par drone et images au sol à 360°. Je contribue aussi à la traduction arabe de QGIS.</span><span lang="ar">قواعد بيانات تربط الجغرافيا بالبحث الدلالي، ومسارات على الطرق الحقيقية، ومسح فوتوغراميتري يدمج التصوير بالطائرة المسيّرة مع التصوير الأرضي بزاوية 360 درجة. وأساهم في تعريب QGIS.</span></p><p class="tools" dir="ltr">PostGIS, QGIS, MapLibre GL, deck.gl, OSRM, OR-Tools, DJI Mavic 3</p></div></div>
+    <div class="row"><h3><span lang="en">Systems and delivery</span><span lang="fr">Systèmes et livraison</span><span lang="ar">الأنظمة والتسليم</span></h3><div><p><span lang="en">Linux from Arch to Rocky, plus Windows. CI that ships installers for Windows and Android, and isolated, encrypted, open-source stacks for sensitive work.</span><span lang="fr">Linux d'Arch à Rocky, plus Windows. Une CI qui livre des installeurs pour Windows et Android, et des piles open source isolées et chiffrées pour le travail sensible.</span><span lang="ar">Linux من Arch إلى Rocky، إضافة إلى Windows. تكامل مستمر يُخرج حزم التثبيت لويندوز وأندرويد، ومكدسات مفتوحة المصدر معزولة ومشفّرة للعمل الحساس.</span></p><p class="tools" dir="ltr">Docker, n8n, GitHub Actions, PostgreSQL, LaTeX</p></div></div>
+    <h2 class="second"><span lang="en">Also built</span><span lang="fr">Également réalisés</span><span lang="ar">أعمال أخرى</span></h2>
+    <div class="row"><h3><span lang="en">Istibyan</span><span lang="fr">Istibyan</span><span lang="ar">استبيان</span></h3><div><p><span lang="en">A Windows program that builds and analyses surveys, with an Android app that collects answers over the local network. A local model tests hypotheses written in plain words and sorts open answers into themes. Exports to SPSS.</span><span lang="fr">Un logiciel Windows pour concevoir et analyser des enquêtes, avec une application Android qui collecte les réponses sur le réseau local. Un modèle local teste des hypothèses écrites en langage courant et classe les réponses ouvertes par thèmes. Export vers SPSS.</span><span lang="ar">برنامج ويندوز لبناء الاستبيانات وتحليلها، مع تطبيق أندرويد يجمع الإجابات عبر الشبكة المحلية. يختبر نموذج محلي فرضيات مكتوبة بكلمات عادية ويصنف الإجابات المفتوحة إلى محاور. يصدّر إلى SPSS.</span></p><p class="tools" dir="ltr">Go, Android, GGUF, SPSS</p></div></div>
+    <div class="row"><h3><span lang="en">Excel agent</span><span lang="fr">Agent Excel</span><span lang="ar">وكيل Excel</span></h3><div><p><span lang="en">Edits workbooks with a local model and never touches the original.</span><span lang="fr">Modifie des classeurs avec un modèle local, sans jamais toucher l'original.</span><span lang="ar">يعدّل ملفات Excel بنموذج محلي دون أن يمس الأصل.</span></p><p class="tools" dir="ltr">llama.cpp, openpyxl</p></div></div>
+    <div class="row"><h3><span lang="en">Arshif</span><span lang="fr">Arshif</span><span lang="ar">أرشيف</span></h3><div><p><span lang="en">An Arabic archiving core with roles, confidentiality levels, search that explains its matches, OCR and a hash-chained audit log.</span><span lang="fr">Un noyau d'archivage arabe avec rôles, niveaux de confidentialité, recherche qui explique ses résultats, OCR et journal d'audit chaîné.</span><span lang="ar">نواة أرشفة عربية بأدوار ومستويات سرية، وبحث يشرح سبب كل نتيجة، وتعرف ضوئي، وسجل تدقيق متسلسل.</span></p><p class="tools" dir="ltr">FastAPI, Tesseract</p></div></div>
+    <p class="small"><span lang="en">Most of these repositories are private. I'm glad to walk you through any of them.</span><span lang="fr">La plupart de ces dépôts sont privés. Je vous présente volontiers n'importe lequel d'entre eux.</span><span lang="ar">أغلب هذه المستودعات خاصة، ويسعدني أن أعرض عليك أياً منها.</span></p>
+  </div></div>
 </section>
 
-<section class="band lab" id="lab">
-  <div class="wrap">
-    <h2><span lang="en">A model, in zellige</span><span lang="fr">Un modèle, en zellige</span><span lang="ar">نموذج من الزليج</span></h2>
-    <p class="note"><span lang="en">Each tile is a neuron and each row a layer. Drag to turn it, hover a tile, click to run an inference pass.</span><span lang="fr">Chaque carreau est un neurone et chaque rangée une couche. Faites-le tourner en glissant, survolez un carreau, cliquez pour lancer une inférence.</span><span lang="ar">كل بلاطة عصبون وكل صف طبقة. اسحب لتديره، ومرّر المؤشر فوق بلاطة، وانقر لتطلق عملية استدلال.</span></p>
-    <div class="stage">
-      <canvas id="net" aria-hidden="true"></canvas>
-      <ol class="layers" id="layers">
-        <li data-l="0"><b><span lang="en">Input</span><span lang="fr">Entrée</span><span lang="ar">المدخلات</span></b><span lang="en">Arabic, French or Darija text, split into tokens</span><span lang="fr">Texte arabe, français ou darija, découpé en tokens</span><span lang="ar">نص عربي أو فرنسي أو بالدارجة، مقطّع إلى رموز</span></li>
-        <li data-l="1"><b><span lang="en">Embeddings</span><span lang="fr">Plongements</span><span lang="ar">التضمينات</span></b><span lang="en">Each token becomes a vector</span><span lang="fr">Chaque token devient un vecteur</span><span lang="ar">يصير كل رمز متجهاً</span></li>
-        <li data-l="2"><b><span lang="en">Attention</span><span lang="fr">Attention</span><span lang="ar">الانتباه</span></b><span lang="en">Where LoRA adapters learn the new task</span><span lang="fr">Là où les adaptateurs LoRA apprennent la nouvelle tâche</span><span lang="ar">حيث تتعلم محوّلات LoRA المهمة الجديدة</span></li>
-        <li data-l="3"><b><span lang="en">Feed-forward</span><span lang="fr">Couche dense</span><span lang="ar">الطبقة الكثيفة</span></b><span lang="en">Quantized weights, streamed from disk</span><span lang="fr">Poids quantifiés, lus depuis le disque</span><span lang="ar">أوزان مكمّاة تُقرأ من القرص</span></li>
-        <li data-l="4"><b><span lang="en">Output</span><span lang="fr">Sortie</span><span lang="ar">المخرجات</span></b><span lang="en">The next token, on your own machine</span><span lang="fr">Le token suivant, sur votre propre machine</span><span lang="ar">الرمز التالي، على جهازك أنت</span></li>
-      </ol>
-      <button type="button" class="button run" id="run"><span lang="en">Run inference</span><span lang="fr">Lancer l'inférence</span><span lang="ar">أطلق الاستدلال</span></button>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <h2><span lang="en">Selected work</span><span lang="fr">Projets choisis</span><span lang="ar">مشاريع مختارة</span></h2>
-    <p class="note"><span lang="en">Most of these repositories are private. I'm glad to walk through any of them.</span><span lang="fr">La plupart de ces dépôts sont privés. Je présente volontiers n'importe lequel d'entre eux.</span><span lang="ar">أغلب هذه المستودعات خاصة، ويسعدني أن أعرض أياً منها.</span></p>
-    <div class="cards">
-      <article class="card tilt">
-        <h3>mod-engine</h3>
-        <p><span lang="en">A Rust inference engine for Gemma 4 GGUF models that runs under a small memory budget: weights are memory-mapped and streamed layer by layer. The GGUF parser, tokenizer, quantized kernels, sampler and streaming HTTP server are written by hand, with one runtime dependency.</span><span lang="fr">Un moteur d'inférence en Rust pour les modèles Gemma 4 au format GGUF, conçu pour un petit budget mémoire : les poids sont projetés en mémoire et lus couche par couche. L'analyseur GGUF, le tokeniseur, les noyaux quantifiés, l'échantillonneur et le serveur HTTP en streaming sont écrits à la main, avec une seule dépendance.</span><span lang="ar">محرك استدلال بلغة Rust لنماذج Gemma 4 بصيغة GGUF يعمل بذاكرة صغيرة: تُربط الأوزان بالذاكرة وتُقرأ طبقةً طبقة. كتبتُ بنفسي محلّل GGUF والمقطِّع والنوى المكمّاة والمُعايِن وخادم HTTP المتدفق، باعتماد واحد فقط وقت التشغيل.</span></p>
-        <ul class="chips" dir="ltr"><li>Rust</li><li>GGUF</li><li>Quantized kernels</li><li>SSE</li></ul>
-      </article>
-      <article class="card tilt">
-        <h3><span lang="en">Wathiq</span><span lang="fr">Wathiq</span><span lang="ar">وثيق</span></h3>
-        <p><span lang="en">A private AI assistant for a company's documents: it reads PDF, Word, Excel, PowerPoint and scans in Arabic and French, computes table figures from the file instead of guessing, cites its sources and builds reports. It runs on a Windows PC, and phones on the same Wi-Fi use it too.</span><span lang="fr">Un assistant IA privé pour les documents d'une entreprise : il lit PDF, Word, Excel, PowerPoint et scans en arabe et en français, calcule les chiffres des tableaux à partir du fichier au lieu de les deviner, cite ses sources et produit des rapports. Il tourne sur un PC Windows, et les téléphones du même Wi-Fi l'utilisent aussi.</span><span lang="ar">مساعد ذكاء اصطناعي خاص بوثائق الشركة: يقرأ PDF وWord وExcel وPowerPoint والأوراق الممسوحة بالعربية والفرنسية، ويحسب أرقام الجداول من الملف بدل تخمينها، ويذكر مصدر كل جواب، ويصمم التقارير. يعمل على حاسوب ويندوز، وتستعمله الهواتف عبر شبكة Wi-Fi نفسها.</span></p>
-        <ul class="chips" dir="ltr"><li>llama.cpp</li><li>Qwen3.5</li><li>EmbeddingGemma</li><li>Kotlin</li></ul>
-      </article>
-      <article class="card tilt">
-        <h3>Sovereign Meeting Agent</h3>
-        <p><span lang="en">Meeting transcription and an AI agent that run 100% locally on a CPU, Arabic first with mixed English: summaries, decisions, action items and semantic search. Models are checksum-verified, and a network guard keeps every connection on localhost.</span><span lang="fr">Transcription de réunions et agent IA 100 % locaux sur CPU, en arabe d'abord avec de l'anglais mêlé : résumés, décisions, actions et recherche sémantique. Chaque modèle est vérifié par empreinte, et une garde réseau maintient toute connexion sur la machine.</span><span lang="ar">تفريغ الاجتماعات ووكيل ذكي يعملان محلياً بالكامل على المعالج، بالعربية أولاً مع الإنجليزية: ملخصات وقرارات ومهام وبحث دلالي. يُتحقق من بصمة كل نموذج، ويمنع حارس الشبكة أي اتصال خارج الجهاز.</span></p>
-        <ul class="chips" dir="ltr"><li>whisper.cpp</li><li>llama.cpp</li><li>FastAPI</li><li>React RTL</li></ul>
-      </article>
-      <article class="card tilt">
-        <h3>Smart Bus Routing</h3>
-        <p><span lang="en">Route planning and live tracking for passenger fleets. On a demo day in Casablanca, on real OpenStreetMap roads, the plan drives 81 km instead of 151 km for one-by-one dispatch, with every rider served. Operator, driver and rider apps share one Flutter codebase.</span><span lang="fr">Planification d'itinéraires et suivi en direct pour les flottes de transport de personnes. Sur une journée de démonstration à Casablanca, sur les vraies routes d'OpenStreetMap, le plan parcourt 81 km au lieu de 151 km en affectation une par une, avec tous les passagers servis. Les applications opérateur, chauffeur et passager partagent une seule base Flutter.</span><span lang="ar">تخطيط المسارات والتتبع المباشر لأساطيل نقل الأشخاص. في يوم تجريبي بالدار البيضاء، على طرق OpenStreetMap الحقيقية، تقطع الخطة 81 كم بدل 151 كم في التوزيع واحداً تلو الآخر، مع خدمة كل الركاب. تطبيقات المشغّل والسائق والراكب من قاعدة Flutter واحدة.</span></p>
-        <ul class="chips" dir="ltr"><li>ALNS</li><li>OR-Tools</li><li>OSRM</li><li>Flutter</li><li>WebSocket</li></ul>
-      </article>
-      <article class="card tilt">
-        <h3><span lang="en">Istibyan</span><span lang="fr">Istibyan</span><span lang="ar">استبيان</span></h3>
-        <p><span lang="en">A Windows program that builds and analyses surveys, with an Android app that collects answers over the local network. Statistics and a local model run on the computer: it tests hypotheses written in plain words, sorts open answers into themes, and exports to SPSS.</span><span lang="fr">Un logiciel Windows pour concevoir et analyser des enquêtes, avec une application Android qui collecte les réponses sur le réseau local. Les statistiques et un modèle local tournent sur l'ordinateur : il teste des hypothèses écrites en langage courant, classe les réponses ouvertes par thèmes et exporte vers SPSS.</span><span lang="ar">برنامج ويندوز لبناء الاستبيانات وتحليلها، مع تطبيق أندرويد يجمع الإجابات عبر الشبكة المحلية. تعمل الإحصاءات ونموذج محلي على الحاسوب: يختبر فرضيات مكتوبة بكلمات عادية، ويصنف الإجابات المفتوحة إلى محاور، ويصدّر إلى SPSS.</span></p>
-        <ul class="chips" dir="ltr"><li>Go</li><li>Android</li><li>GGUF</li><li>SPSS</li></ul>
-      </article>
-      <article class="card tilt">
-        <h3>No Paper</h3>
-        <p><span lang="en">A document pipeline that turns paper and digital files into editable Word, Excel and searchable PDF. It straightens photos, lifts stamps and signatures off the page, reads Arabic and French, rebuilds ruled tables, and keeps a chained journal that exposes any later change. Everything is read on the machine.</span><span lang="fr">Une chaîne documentaire qui transforme papier et fichiers numériques en Word, Excel et PDF consultables. Elle redresse les photos, détache cachets et signatures de la page, lit l'arabe et le français, reconstruit les tableaux et tient un journal chaîné qui révèle toute modification ultérieure. Tout est lu sur la machine.</span><span lang="ar">سلسلة معالجة تحوّل الوثائق الورقية والرقمية إلى ملفات Word وExcel وPDF قابلة للبحث. تقوّم الصور، وتفصل الأختام والتوقيعات عن الصفحة، وتقرأ العربية والفرنسية، وتعيد بناء الجداول، وتحفظ سجلاً متسلسلاً يكشف أي تعديل لاحق. كل القراءة تتم على الجهاز.</span></p>
-        <ul class="chips" dir="ltr"><li>OCR</li><li>Computer vision</li><li>Docker</li><li>Python</li></ul>
-      </article>
-      <article class="card tilt">
-        <h3><span lang="en">Moroccan Darija data</span><span lang="fr">Données en darija</span><span lang="ar">بيانات الدارجة المغربية</span></h3>
-        <p><span lang="en">Building a dataset for fine-tuning a model that understands and writes Moroccan Darija, a language most models still handle poorly.</span><span lang="fr">Constitution d'un jeu de données pour affiner un modèle qui comprend et écrit la darija marocaine, une langue que la plupart des modèles maîtrisent encore mal.</span><span lang="ar">بناء مجموعة بيانات لضبط نموذج يفهم الدارجة المغربية ويكتبها، وهي لغة ما زالت أغلب النماذج تتعثر فيها.</span></p>
-        <ul class="chips" dir="ltr"><li>Fine-tuning</li><li>Datasets</li><li>Darija</li></ul>
-      </article>
-      <article class="card tilt">
-        <h3><span lang="en">Excel agent &amp; Arshif</span><span lang="fr">Agent Excel &amp; Arshif</span><span lang="ar">وكيل Excel وأرشيف</span></h3>
-        <p><span lang="en">An Excel agent that edits workbooks with a local model through llama.cpp and never touches the original. And Arshif, an Arabic archiving core with roles, confidentiality levels, search that explains its matches, OCR and a hash-chained audit log.</span><span lang="fr">Un agent qui modifie des classeurs Excel avec un modèle local via llama.cpp, sans jamais toucher l'original. Et Arshif, un noyau d'archivage arabe avec rôles, niveaux de confidentialité, recherche qui explique ses résultats, OCR et journal d'audit chaîné.</span><span lang="ar">وكيل يعدّل ملفات Excel بنموذج محلي عبر llama.cpp دون أن يمس الأصل. وأرشيف، نواة أرشفة عربية بأدوار ومستويات سرية وبحث يشرح سبب كل نتيجة وتعرف ضوئي وسجل تدقيق متسلسل.</span></p>
-        <ul class="chips" dir="ltr"><li>Agents</li><li>openpyxl</li><li>Tesseract</li><li>FastAPI</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="beyond">
-  <div class="wrap two">
+<section id="beyond" class="ch side emerald">
+  <div class="stick"><div class="body">
     <h2><span lang="en">Beyond code</span><span lang="fr">Au-delà du code</span><span lang="ar">خارج الكود</span></h2>
-    <div class="beyond">
-      <div>
-        <h3><span lang="en">Stories and sound</span><span lang="fr">Récits et voix</span><span lang="ar">الحكاية والصوت</span></h3>
-        <p><span lang="en">I run Wamda Short, short dubbed drama and mystery storytelling in Moroccan Darija, and Ghayth Al-Quloub for audio content.</span><span lang="fr">J'anime Wamda Short, des fictions courtes doublées et des récits d'énigmes en darija marocaine, et Ghayth Al-Quloub pour le contenu audio.</span><span lang="ar">أدير ومضة Short للدبلجة الدرامية القصيرة وسرد الألغاز بالدارجة المغربية، وغيث القلوب للمحتوى الصوتي.</span></p>
-      </div>
-      <div>
-        <h3><span lang="en">Poetry</span><span lang="fr">Poésie</span><span lang="ar">الشعر</span></h3>
-        <p><span lang="en">I write classical and romantic Arabic poetry, and read Arabic fantasy and philosophy.</span><span lang="fr">J'écris de la poésie arabe classique et romantique, et je lis la fantasy arabe et la philosophie.</span><span lang="ar">أنظم الشعر العربي الكلاسيكي والرومانسي، وأقرأ السرد والفانتازيا العربية والفلسفة.</span></p>
-      </div>
-      <div>
-        <h3><span lang="en">Languages</span><span lang="fr">Langues</span><span lang="ar">اللغات</span></h3>
-        <p><span lang="en">Arabic (technical, literary and Darija), French and English.</span><span lang="fr">Arabe (technique, littéraire et darija), français et anglais.</span><span lang="ar">العربية (تقنية وأدبية ودارجة)، والفرنسية، والإنجليزية.</span></p>
-      </div>
-    </div>
-  </div>
+    <h3><span lang="en">Stories and sound</span><span lang="fr">Récits et voix</span><span lang="ar">الحكاية والصوت</span></h3>
+    <p><span lang="en">I run Wamda Short, short dubbed drama and mystery stories in Moroccan Darija, and Ghayth Al-Quloub for audio.</span><span lang="fr">J'anime Wamda Short, des fictions courtes doublées et des récits d'énigmes en darija marocaine, et Ghayth Al-Quloub pour l'audio.</span><span lang="ar">أدير ومضة Short للدبلجة الدرامية القصيرة وسرد الألغاز بالدارجة المغربية، وغيث القلوب للمحتوى الصوتي.</span></p>
+    <h3><span lang="en">Poetry</span><span lang="fr">Poésie</span><span lang="ar">الشعر</span></h3>
+    <p><span lang="en">I write classical and romantic Arabic poetry, and read Arabic fantasy and philosophy.</span><span lang="fr">J'écris de la poésie arabe classique et romantique, et je lis la fantasy arabe et la philosophie.</span><span lang="ar">أنظم الشعر العربي الكلاسيكي والرومانسي، وأقرأ الفانتازيا العربية والفلسفة.</span></p>
+    <h3><span lang="en">Languages</span><span lang="fr">Langues</span><span lang="ar">اللغات</span></h3>
+    <p><span lang="en">Arabic (technical, literary and Darija), French and English.</span><span lang="fr">Arabe (technique, littéraire et darija), français et anglais.</span><span lang="ar">العربية (تقنية وأدبية ودارجة)، والفرنسية، والإنجليزية.</span></p>
+  </div></div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap two">
-    <div class="rosette-box">
-      <canvas id="rosette" aria-hidden="true"></canvas>
-      <p class="hint"><span lang="en">Drag to spin, click to scatter.</span><span lang="fr">Glissez pour tourner, cliquez pour disperser.</span><span lang="ar">اسحب لتديرها، وانقر لتتناثر.</span></p>
-    </div>
-    <div>
-      <h2><span lang="en">Let's build something that runs offline</span><span lang="fr">Construisons quelque chose qui tourne hors ligne</span><span lang="ar">لنبنِ شيئاً يعمل دون إنترنت</span></h2>
-      <p><span lang="en">For a project, a model to fine-tune or a system to take to production, write to me on GitHub.</span><span lang="fr">Pour un projet, un modèle à affiner ou un système à mettre en production, écrivez-moi sur GitHub.</span><span lang="ar">لمشروع، أو نموذج يحتاج ضبطاً دقيقاً، أو نظام تريد نقله إلى الإنتاج، راسلني على GitHub.</span></p>
-      <a class="button" href="https://github.com/SeniorSoftwareEngineer01" dir="ltr">github.com/SeniorSoftwareEngineer01</a>
-    </div>
-  </div>
+<section id="contact" class="ch side night last">
+  <div class="stick"><div class="body">
+    <h2><span lang="en">Let's build something that runs offline</span><span lang="fr">Construisons quelque chose qui tourne hors ligne</span><span lang="ar">لنبنِ شيئاً يعمل دون إنترنت</span></h2>
+    <p class="lead"><span lang="en">For a project, a model to fine-tune or a system to take to production, write to me on GitHub.</span><span lang="fr">Pour un projet, un modèle à affiner ou un système à mettre en production, écrivez-moi sur GitHub.</span><span lang="ar">لمشروع، أو نموذج يحتاج ضبطاً دقيقاً، أو نظام تريد نقله إلى الإنتاج، راسلني على GitHub.</span></p>
+    <p class="acts"><a class="button" href="https://github.com/SeniorSoftwareEngineer01"><span lang="en">Open my GitHub</span><span lang="fr">Ouvrir mon GitHub</span><span lang="ar">افتح حسابي على GitHub</span></a></p>
+  </div></div>
 </section>
+</main>
+<button type="button" id="pause" class="only-live" aria-pressed="false"><svg class="off" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h4v12H2zM8 1h4v12H8z"/></svg><svg class="on" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 0l11 7-11 7z"/></svg><span class="off"><span lang="en">Pause motion</span><span lang="fr">Arrêter l'animation</span><span lang="ar">أوقف الحركة</span></span><span class="on"><span lang="en">Play motion</span><span lang="fr">Relancer l'animation</span><span lang="ar">شغّل الحركة</span></span></button>
 
-<footer>
-  <span lang="en">Tiles drawn live with Three.js, in the star-and-cross pattern of Moroccan zellige.</span><span lang="fr">Carreaux dessinés en direct avec Three.js, selon le motif étoile et croix du zellige marocain.</span><span lang="ar">البلاط مرسوم مباشرة بـ Three.js، على نمط النجمة والصليب في الزليج المغربي.</span>
-</footer>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <g id="khatam"><path d="M-.62-.62h1.24v1.24h-1.24z"/><path transform="rotate(45)" d="M-.62-.62h1.24v1.24h-1.24z"/></g>
-  </defs>
-</svg>
-
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script type="module" src="assets/site.js"></script>
 </body>
 </html>
