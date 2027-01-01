@@ -1,7 +1,7 @@
 <a href="https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
-    <img src="assets/hero.webp" width="100%" alt="مروان مزوار، مهندس برمجيات وذكاء اصطناعي. بلاطات زليج نجمية تنقلب وتستقر في أماكنها فوق رسم تخطيطي.">
+    <img src="assets/hero.webp" width="100%" alt="مروان مزوار، مهندس برمجيات وذكاء اصطناعي. باب من الزليج تتفكك قطعه ثم تبني طبقات نموذج لغوي ومسار مدينة.">
   </picture>
 </a>
 
@@ -11,7 +11,7 @@
 
 أنا مروان مزوار، مهندس برمجيات وذكاء اصطناعي من المغرب. أبني ذكاءً اصطناعياً يعمل حيث توجد البيانات: أضبط النماذج اللغوية وأدرّبها، وأكمّنها وأشغّلها محلياً، ثم أدمجها في أنظمة حقيقية للوثائق والخرائط والعمليات. كتبتُ في الطريق محرّك استدلال خاصاً بلغة Rust، وخطوط استرجاع عربية، ومُحسِّناً لمسارات الأساطيل يعمل على الطرق الحقيقية.
 
-**[افتح البورتفوليو](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)**، وستجد جداراً حياً من الزليج المغربي ثلاثي الأبعاد: حرّك المؤشر فوق البلاط، ثم انقر لتنطلق موجة بين القطع.
+**[افتح البورتفوليو](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)**. يبدأ بباب مغربي ثلاثي الأبعاد من الزليج. اعبره بالتمرير، وستعيد القطع نفسها بناء كل مشروع، ثم اكتب كلمة لترسمها لك.
 
 ### مجالات عملي
 
@@ -22,7 +22,7 @@
 
 </div>
 
-<img src="assets/skills.webp" width="100%" alt="Fine-tuning, quantization, Arabic RAG, speech and OCR, Rust, Python, Go, GIS and routing">
+<img src="assets/work.webp" width="100%" alt="قطع زليج تشكّل طبقات نموذج، ووثيقة، ومسار مدينة، وكلمة دارجة">
 
 <div dir="rtl">
 

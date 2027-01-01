@@ -1,7 +1,7 @@
 <a href="https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
-    <img src="assets/hero.webp" width="100%" alt="Marwan Mezouar, Software and AI Engineer. Local LLMs, fine-tuning, RAG, GIS. Glazed zellige tiles flip into place across a blueprint.">
+    <img src="assets/hero.webp" width="100%" alt="Marwan Mezouar, Software and AI Engineer. A gate of glazed zellige tiles comes apart and rebuilds itself as the layers of a language model and as a city route.">
   </picture>
 </a>
 
@@ -9,7 +9,7 @@
 
 I'm Marwan Mezouar, a software and AI engineer from Morocco. I build AI that runs where the data lives: I fine-tune and train language models, quantize and serve them locally, and put them inside real systems for documents, maps and operations. Along the way I wrote my own Rust inference engine, Arabic retrieval pipelines, and a fleet-routing optimizer that works on real roads.
 
-**[Open the portfolio](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)**. It opens on a live 3D wall of Moroccan zellige: move over the tiles, then click to send a wave through them.
+**[Open the portfolio](https://seniorsoftwareengineer01.github.io/SeniorSoftwareEngineer01/)**. It opens on a 3D Moroccan gate of glazed zellige. Scroll through it and the same tiles rebuild themselves into each project, then type a word and they spell it.
 
 ### What I work on
 
@@ -18,7 +18,7 @@ I'm Marwan Mezouar, a software and AI engineer from Morocco. I build AI that run
 - **Spatial intelligence:** PostGIS, QGIS (I contribute to its Arabic translation), MapLibre, deck.gl, OSRM, OR-Tools, and photogrammetry that fuses drone surveys with 360° ground imagery.
 - **Systems:** Linux from Arch to Rocky, Docker, n8n, GitHub Actions, encrypted offline stacks and LaTeX.
 
-<img src="assets/skills.webp" width="100%" alt="Fine-tuning, quantization, Arabic RAG, speech and OCR, Rust, Python, Go, GIS and routing">
+<img src="assets/work.webp" width="100%" alt="Zellige tiles forming the layers of a model, a document, a city route and the word Darija">
 
 ### Selected work
 

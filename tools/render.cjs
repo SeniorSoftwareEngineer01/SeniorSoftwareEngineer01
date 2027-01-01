@@ -1,11 +1,10 @@
-// Re-renders the README banner from the live scene (banner.html). Needs Playwright, and Python 3 with Pillow.
+// Re-renders the README images from the live scene (banner.html). Needs Playwright, and Python 3 with Pillow.
 //   node tools/render.cjs <frames-dir>  &&  python3 tools/encode.py <frames-dir>
-// The skills panel is drawn separately: python3 tools/skills.py assets/skills.webp
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = path.resolve(process.argv[2] || 'frames');
-const FPS = 20, LOOP = 6, WORKERS = 3;
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
+const FPS = 16, LOOP = 9, WORKERS = 3;
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2' };
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
@@ -29,7 +28,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
   };
 
   // Frames are independent, so a few pages share them.
-  const pages = await Promise.all(Array.from({ length: WORKERS }, () => open('/banner.html#banner', 'window.frame', 800)));
+  const pages = await Promise.all(Array.from({ length: WORKERS }, () => open('/banner.html', 'window.frame', 800)));
   await Promise.all(pages.map(async (page, w) => {
     for (let i = w; i < FPS * LOOP; i += WORKERS) {
       await page.evaluate((t) => window.frame(t), i / FPS);
@@ -39,6 +38,10 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
   const [page] = pages;
   await page.evaluate(() => { document.body.classList.add('plain'); window.frame(0); });
   await page.screenshot({ path: path.join(out, 'ground.png') });
+  for (const [n, s, ground, t] of [['a', 1, '#211b26', 2.75], ['b', 4, '#0b4f3f', 1], ['c', 2, '#1a3c9a', 2], ['d', 5, '#a8401f', 0]]) {
+    await page.evaluate(([s, g, t]) => window.panel(s, g, t), [s, ground, t]);
+    await page.screenshot({ path: path.join(out, `panel-${n}.png`) });
+  }
 
   await browser.close();
   server.close();
